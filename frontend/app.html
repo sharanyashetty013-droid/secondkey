@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecondKey app</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+<h1><a href="index.html">SecondKey</a></h1>
+<p>Test money on Sepolia only. No real rupees or UPI.</p>
+<button id="connect">Connect wallet</button>
+<p id="status" aria-live="polite"></p>
+<section><h2>1. Choose your trusted person</h2>
+<input id="guardian" placeholder="Their wallet address" aria-label="Trusted person wallet address">
+<button id="save">Save trusted person</button> <button id="confirm">Confirm change after 24h</button></section>
+<section><h2>2. Check the message</h2>
+<textarea id="msg" rows="4" placeholder="Paste the message asking you to pay" aria-label="Message"></textarea>
+<button id="check">Check message</button>
+<div id="result" aria-live="polite"></div></section>
+<section><h2>3. Hold the payment</h2>
+<input id="to" placeholder="Receiver wallet address" aria-label="Receiver address">
+<input id="amount" placeholder="Amount in test ETH, e.g. 0.001" aria-label="Amount">
+<button id="lock">Hold payment</button></section>
+<section><h2>Held payments</h2><div id="list">Connect your wallet to see them.</div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
