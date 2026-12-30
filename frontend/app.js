@@ -150,3 +150,23 @@ setInterval(() => contract && load().catch(() => {}), 15000);
 window.ethereum?.on("accountsChanged", () => location.reload());
 go("home");
 window.ethereum?.request({ method: "eth_accounts" }).then(a => a.length && connect()).catch(() => {});
+
+const share = document.createElement("button");
+share.textContent = "Send to trusted person";
+share.className = "quiet";
+share.onclick = () => {
+  const text = $("msg").value.trim();
+  if (!text) return say("Paste a message first.");
+  const link = location.origin + location.pathname + "#m=" + encodeURIComponent(text);
+  window.open("https://wa.me/?text=" + encodeURIComponent("Please check this before I pay: " + link), "_blank");
+};
+$("sample").after(" ", share);
+
+function openShared() {
+  if (!location.hash.startsWith("#m=")) return;
+  $("msg").value = decodeURIComponent(location.hash.slice(3));
+  go("check");
+  check();
+}
+window.addEventListener("hashchange", openShared);
+openShared();
