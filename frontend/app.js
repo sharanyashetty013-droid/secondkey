@@ -18,6 +18,7 @@ async function connect() {
   me = await signer.getAddress();
   contract = new ethers.Contract(CONFIG.contract, ABI, signer);
   say("Connected: " + me);
+  await setRole();
   await load();
 }
 
@@ -46,7 +47,7 @@ async function load() {
   const total = Number(await contract.count());
   for (let i = total - 1; i >= 0; i--) {
     const p = await contract.payments(i);
-    if (p.sender !== me && p.guardian !== me) continue;
+    if ((document.body.dataset.role === "daughter" ? p.guardian : p.sender) !== me) continue;
     const row = document.createElement("div");
     row.className = "item";
     const held = Number(p.status) === 0;
@@ -82,3 +83,24 @@ $("confirm").onclick = () => send(() => contract.confirmGuardian());
 $("lock").onclick = () => send(() => contract.lock($("to").value.trim(), { value: ethers.parseEther($("amount").value.trim()) }));
 setInterval(() => contract && load().catch(() => {}), 15000);
 window.ethereum?.on("accountsChanged", () => location.reload());
+
+ABI.push("function guardianOf(address) view returns (address)");
+async function setRole() {
+  let role = "grandma";
+  if ((await contract.guardianOf(me)) === ethers.ZeroAddress) {
+    const total = Number(await contract.count());
+    for (let i = 0; i < total; i++) {
+      if ((await contract.payments(i)).guardian === me) { role = "daughter"; break; }
+    }
+  }
+  document.body.dataset.role = role;
+  let side = $("side");
+  if (!side) {
+    side = document.createElement("aside");
+    side.id = "side";
+    document.querySelector("main").before(side);
+  }
+  side.innerText = role === "daughter"
+    ? "Daughter\nTrusted person\n\n1. Call Grandma\n2. Block or allow"
+    : "Grandma\nSender\n\n1. Choose trusted person\n2. Check the message\n3. Hold the payment";
+}
