@@ -154,6 +154,7 @@ window.ethereum?.request({ method: "eth_accounts" }).then(a => a.length && conne
 const share = document.createElement("button");
 share.textContent = "Send to trusted person";
 share.className = "quiet";
+share.id = "share";
 share.onclick = () => {
   const text = $("msg").value.trim();
   if (!text) return say("Paste a message first.");
@@ -166,6 +167,10 @@ function openShared() {
   if (!location.hash.startsWith("#m=")) return;
   $("msg").value = decodeURIComponent(location.hash.slice(3));
   go("check");
+  document.body.classList.add("shared");
+  $("msg").readOnly = true;
+  $("lead").textContent = "Message shared with you";
+  $("sub").textContent = "Read the result, then call before allowing any payment.";
   check();
 }
 window.addEventListener("hashchange", openShared);

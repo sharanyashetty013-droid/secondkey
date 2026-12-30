@@ -55,3 +55,4 @@ body[data-role=daughter] .sender{display:none}
 .stats b{font-size:1.35rem;line-height:2.4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .two section button{margin:0 8px 8px 0}
 #confirm[hidden]{display:none}
+body.shared #sample,body.shared #share,body.shared #check,body.shared .sender,body[data-role=daughter] #share,body[data-role=daughter] #sample{display:none}
