@@ -1,32 +1,37 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SecondKey app</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css">
-</head>
-<body>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"></head>
+<body data-view="home">
+<div class="shell">
+<nav>
+<a class="logo" href="index.html"><i><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></i>SecondKey</a>
+<button class="tab " data-go="home"><svg viewBox="0 0 24 24"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg>Dashboard</button><button class="tab sender" data-go="trust"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Trusted person</button><button class="tab " data-go="check"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/></svg>Check message</button><button class="tab sender" data-go="hold"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Hold payment</button>
+<a class="back" href="index.html">Back to home</a>
+<div class="who"><em id="avatar">?</em><b id="role">Not connected</b><small id="addr">Connect to see your role</small><button id="connect">Connect wallet</button></div>
+</nav>
 <main>
-<h1><a href="index.html">SecondKey</a></h1>
-<p>Test money on Sepolia only. No real rupees or UPI.</p>
-<button id="connect">Connect wallet</button>
-<p id="status" aria-live="polite"></p>
-<section><h2>1. Choose your trusted person</h2>
-<input id="guardian" placeholder="Their wallet address" aria-label="Trusted person wallet address">
-<button id="save">Save trusted person</button> <button id="confirm">Confirm change after 24h</button></section>
-<section><h2>2. Check the message</h2>
-<textarea id="msg" rows="4" placeholder="Paste the message asking you to pay" aria-label="Message"></textarea>
-<button id="check">Check message</button>
-<div id="result" aria-live="polite"></div></section>
-<section><h2>3. Hold the payment</h2>
-<input id="to" placeholder="Receiver wallet address" aria-label="Receiver address">
-<input id="amount" placeholder="Amount in test ETH, e.g. 0.001" aria-label="Amount">
-<button id="lock">Hold payment</button></section>
-<section><h2>Held payments</h2><div id="list">Connect your wallet to see them.</div></section>
-</main>
+<header><h1 id="title">Dashboard</h1><span class="chip"><u id="dot"></u>Sepolia<span id="net">Not connected</span></span></header>
+<h2 id="lead"></h2><p id="sub"></p><p id="status" aria-live="polite"></p>
+
+<div class="stats" data-page="home"><div><span>Payments<i><svg viewBox="0 0 24 24"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg></i></span><b id="nAll">0</b><small>Linked to your wallet</small></div><div><span>On hold<i><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></i></span><b id="nHeld">0</b><small>Waiting for a decision</small></div><div><span>Returned<i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i></span><b id="nBack">0</b><small>Back with the sender</small></div><div><span>ETH held<i><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></i></span><b id="nEth">0.000</b><small>In the contract</small></div></div>
+<div data-page="home"><section><div class="bar"><h3>Your payments</h3><button class="pill on" data-f="">All</button><button class="pill" data-f="Held">On hold</button><button class="pill" data-f="Sent">Sent</button><button class="pill" data-f="Returned">Returned</button><input id="search" placeholder="Search number or address" aria-label="Search payments"></div><div id="list">Connect your wallet to see them.</div></section></div>
+
+<div class="stats" data-page="trust"><div><span>Trusted person<i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i></span><b id="tName">None</b><small>Can allow or block</small></div><div><span>Pending change<i><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/></svg></i></span><b id="tNext">None</b><small>Takes effect after 24h</small></div><div><span>Change delay<i><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></i></span><b id="tDelay">24h</b><small>Protects against pressure</small></div></div>
+<div class="two" data-page="trust"><section><h3>Choose your trusted person</h3><label for="guardian">Their wallet address</label><input id="guardian" placeholder="0x..."><button id="save">Save trusted person</button> <button id="confirm" class="quiet">Confirm change after 24h</button></section>
+<section><h3>What they can do</h3><ol><li><b>Allow</b>The held money goes to the receiver.</li><li><b>Block</b>The money comes back to you.</li><li><b>Never take it</b>They cannot send it to themselves.</li></ol></section></div>
+
+<div class="stats" data-page="check"><div><span>Risk level<i><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/></svg></i></span><b id="cRisk">–</b><small>Of the last message</small></div><div><span>Warning signs<i><svg viewBox="0 0 24 24"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg></i></span><b id="cCount">0</b><small>Found in the message</small></div><div><span>Checked by<i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i></span><b id="cBy">–</b><small>Method used</small></div></div>
+<div class="two" data-page="check"><section><h3>Paste the message</h3><textarea id="msg" rows="6" placeholder="The message asking you to pay" aria-label="Message"></textarea><button id="check">Check message</button> <button id="sample" class="quiet">Try an example</button></section>
+<section><h3>Result</h3><div id="result" aria-live="polite">Nothing checked yet.</div></section></div>
+
+<div class="stats" data-page="hold"><div><span>Trusted person<i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i></span><b id="hName">None</b><small>Reviews this payment</small></div><div><span>Approval window<i><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/></svg></i></span><b id="hWin">1 hour</b><small>To allow it</small></div><div><span>Already on hold<i><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></i></span><b id="hEth">0.000</b><small>Test ETH</small></div></div>
+<div class="two" data-page="hold"><section><h3>Payment details</h3><label for="to">Receiver wallet address</label><input id="to" placeholder="0x..."><label for="amount">Amount in test ETH</label><input id="amount" inputmode="decimal" placeholder="0.001"><button id="lock">Hold payment</button></section>
+<section><h3>What happens next</h3><ol><li><b>Money is held</b>It stays in the contract, not with the receiver.</li><li><b>Trusted person checks</b>They allow or block it.</li><li><b>No answer</b>After 1 hour it can be returned.</li></ol></section></div>
+
+<p class="note">Test money only. No real rupees or UPI.</p>
+</main></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
-<script src="config.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
